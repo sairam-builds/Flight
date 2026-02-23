@@ -1,0 +1,11 @@
+@model Flight
+@{
+    ViewData["Title"] = (ViewBag.IsEdit == true) ? "Edit Flight" : "Add Flight";
+    string action = (ViewBag.IsEdit == true) ? "Edit" : "Add";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<form asp-action="@action" method="post" class="mt-3">
+    <partial name="_FlightForm" model="Model" />
+</form>

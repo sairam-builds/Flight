@@ -1,0 +1,24 @@
+@model Flight
+@{
+    ViewData["Title"] = "Delete Flight";
+}
+
+<h2>Delete Flight</h2>
+
+<div class="alert alert-warning mt-3">
+    Are you sure you want to delete this flight?
+</div>
+
+<table class="table table-bordered">
+    <tr><th>Flight Number</th><td>@Model.FlightNumber</td></tr>
+    <tr><th>From</th><td>@Model.From</td></tr>
+    <tr><th>To</th><td>@Model.To</td></tr>
+    <tr><th>Date</th><td>@Model.Date.ToString("M/d/yyyy")</td></tr>
+    <tr><th>Price</th><td>@Model.Price.ToString("c")</td></tr>
+</table>
+
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" name="flightNumber" value="@Model.FlightNumber" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary ms-2">Cancel</a>
+</form>
