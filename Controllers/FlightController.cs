@@ -77,14 +77,15 @@ namespace Flight.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // GET: /flight/edit/{id}/{slug?}
+        
         [HttpGet]
-        public IActionResult Edit(string id, string? slug = null)
+        public IActionResult Edit(string id)
         {
             LoadCityLists();
             ViewBag.IsEdit = true;
 
-            var flight = _context.Flights.Find(id);
+                var flight = _context.Flights
+                .FirstOrDefault(f => f.FlightNumber.ToLower() == id.ToLower());
             if (flight == null) return NotFound();
 
             return View(flight);
@@ -106,25 +107,31 @@ namespace Flight.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // GET: /flight/delete/{id}/{slug?}
+        // GET: /flight/delete/{id}
         [HttpGet]
-        public IActionResult Delete(string id, string? slug = null)
+        public IActionResult Delete(string id)
         {
-            var flight = _context.Flights.AsNoTracking().FirstOrDefault(f => f.FlightNumber == id);
+            var flight = _context.Flights
+                .AsNoTracking()
+                .FirstOrDefault(f => f.FlightNumber.ToLower() == id.ToLower());
+
             if (flight == null) return NotFound();
 
-            return View(flight);
+            return View(flight); // confirmation page
         }
 
-        // POST: /flight/delete
+        // POST: /flight/deleteconfirmed
         [HttpPost]
         public IActionResult DeleteConfirmed(string flightNumber)
         {
-            var flight = _context.Flights.Find(flightNumber);
-            if (flight == null) return RedirectToAction(nameof(Index));
+            var flight = _context.Flights
+                .FirstOrDefault(f => f.FlightNumber.ToLower() == flightNumber.ToLower());
 
-            _context.Flights.Remove(flight);
-            _context.SaveChanges();
+            if (flight != null)
+            {
+                _context.Flights.Remove(flight);
+                _context.SaveChanges();
+            }
 
             return RedirectToAction(nameof(Index));
         }
